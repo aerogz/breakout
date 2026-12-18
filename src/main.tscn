@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://doy46udqpf16g"]
+
+[ext_resource type="Script" uid="uid://d2g1flicxdy4r" path="res://src/game_manager.gd" id="1_5q4o7"]
+[ext_resource type="PackedScene" uid="uid://cie11wlxujusq" path="res://src/Entities/Player/player.tscn" id="1_eewff"]
+[ext_resource type="PackedScene" uid="uid://cf6857x4ujt35" path="res://src/Entities/Bricks/bricks.tscn" id="2_gh0ne"]
+[ext_resource type="Script" uid="uid://dxr33an43tged" path="res://src/bricks_manager.gd" id="4_3cfgd"]
+[ext_resource type="PackedScene" uid="uid://b6y0ewso2koky" path="res://src/Entities/Ball/ball.tscn" id="5_fyndt"]
+
+[sub_resource type="Gradient" id="Gradient_ts572"]
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_g2601"]
+gradient = SubResource("Gradient_ts572")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5mrjc"]
+size = Vector2(757, 63)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fyndt"]
+size = Vector2(757, 63)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kmhfv"]
+size = Vector2(1281.25, 63)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rlaii"]
+size = Vector2(1281.25, 63)
+
+[node name="Main" type="Node2D" unique_id=258512520]
+
+[node name="GameManager" type="Node" parent="." unique_id=3162837]
+script = ExtResource("1_5q4o7")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=292131275]
+position = Vector2(3.9999962, 3.71933e-05)
+scale = Vector2(4.59375, 672.0001)
+texture = SubResource("GradientTexture1D_g2601")
+
+[node name="Player" parent="." unique_id=1738331392 instance=ExtResource("1_eewff")]
+position = Vector2(0, 200)
+
+[node name="Camera" type="Node2D" parent="." unique_id=865282659]
+
+[node name="Camera2D" type="Camera2D" parent="Camera" unique_id=690882938]
+
+[node name="Bricks" parent="." unique_id=1781434842 instance=ExtResource("2_gh0ne")]
+visible = false
+position = Vector2(-448, -256)
+
+[node name="BricksManager" type="Node2D" parent="." unique_id=270067116]
+unique_name_in_owner = true
+script = ExtResource("4_3cfgd")
+
+[node name="Ball" parent="." unique_id=895358708 instance=ExtResource("5_fyndt")]
+
+[node name="Walls" type="StaticBody2D" parent="." unique_id=1991402915]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls" unique_id=1570336559]
+position = Vector2(-607.5, -2.5)
+rotation = -1.5707964
+shape = SubResource("RectangleShape2D_5mrjc")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Walls" unique_id=1000871153]
+position = Vector2(608, 0)
+rotation = -1.5707964
+shape = SubResource("RectangleShape2D_fyndt")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Walls" unique_id=341805748]
+position = Vector2(-0.625, 352)
+shape = SubResource("RectangleShape2D_kmhfv")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Walls" unique_id=1942623021]
+position = Vector2(-8, -352)
+shape = SubResource("RectangleShape2D_rlaii")
+
+[connection signal="brick_hit" from="Ball" to="BricksManager" method="_on_brick_hit"]
